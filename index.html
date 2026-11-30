@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt - Lost & Found Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">Find<span>It.</span></a>
+        <span class="tagline">Lost something? Find it here.</span>
+        <button class="report-btn" onclick="openForm()">
+      + Report Item
+    </button>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">COMMUNITY LOST & FOUND</p>
+                <h1>Lost something?<br><span>Let's find it.</span></h1>
+                <p class="hero-text">
+                    A simple platform to report lost items and reconnect people with their belongings.
+                </p>
+                <button onclick="openForm()" class="hero-btn">
+          Report an Item →
+        </button>
+            </div>
+            <div class="hero-icon">🔎</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>📦 Total Reports</span>
+                <h2 id="totalCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>🔍 Lost Items</span>
+                <h2 id="lostCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>🎁 Found Items</span>
+                <h2 id="foundCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>✅ Returned</span>
+                <h2 id="returnedCount">0</h2>
+            </div>
+        </section>
+
+        <section class="items-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">COMMUNITY BOARD</p>
+                    <h2>Recent Reports</h2>
+                </div>
+                <span id="resultCount">0 items</span>
+            </div>
+
+            <input type="search" id="searchInput" placeholder="Search items by name or location...">
+
+            <div class="filters">
+                <button class="filter active" data-filter="All">All</button>
+                <button class="filter" data-filter="Lost">Lost</button>
+                <button class="filter" data-filter="Found">Found</button>
+                <button class="filter" data-filter="Returned">Returned</button>
+            </div>
+
+            <div id="itemsContainer" class="items-grid"></div>
+        </section>
+
+        <section id="reportSection" class="report-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HELP THE COMMUNITY</p>
+                    <h2>Report an Item</h2>
+                </div>
+                <button class="close-btn" onclick="closeForm()">✕</button>
+            </div>
+
+            <form id="itemForm">
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Report Type</label>
+                        <select id="type" required>
+              <option value="Lost">I Lost Something</option>
+              <option value="Found">I Found Something</option>
+            </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Item Name</label>
+                        <input id="itemName" type="text" placeholder="e.g. Black Wallet" maxlength="50" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Category</label>
+                        <select id="category" required>
+              <option value="">Select Category</option>
+              <option>Electronics</option>
+              <option>Accessories</option>
+              <option>Documents</option>
+              <option>Books</option>
+              <option>Bags</option>
+              <option>Other</option>
+            </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Location</label>
+                        <input id="location" type="text" placeholder="e.g. College Library" maxlength="70" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Your Name</label>
+                        <input id="personName" type="text" placeholder="Enter your name" maxlength="40" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Contact Email</label>
+                        <input id="email" type="email" placeholder="example@email.com" maxlength="100" required>
+                    </div>
+
+                </div>
+
+                <div class="field">
+                    <label>Description</label>
+                    <textarea id="description" placeholder="Describe the item and any identifying details..." maxlength="300" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+          Submit Report →
+        </button>
+                <p id="formMessage" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>FindIt.</h3>
+        <p>Helping people find what matters.</p>
+        <p>© 2026 FindIt. Built with HTML, CSS & JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
